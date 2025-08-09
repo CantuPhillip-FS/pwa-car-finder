@@ -141,3 +141,21 @@ select {
     font-size: 36px;
   }
 }
+/* Footer Styling */
+footer {
+  color: #878787;
+  font-size: 0.75rem;
+  padding: 0;
+  margin: 10% 0 0 0;
+  text-align: center;
+}
+footer a {
+  color: cornflowerblue;
+}
+footer a:hover {
+  color: white;
+}
+footer h3 {
+  font-weight: normal;
+  line-height: 0;
+}
