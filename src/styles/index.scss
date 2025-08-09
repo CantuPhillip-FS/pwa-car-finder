@@ -1,0 +1,143 @@
+/*  VARIABLES  */
+$header-primary: #ffffff;
+$subtext: #d3d3d3;
+$panel-bg: #f2f2f2;
+$form-blue: #348fbc;
+$disabled: #909090;
+$selected-text: #212121;
+
+$radius-sm: 6px;
+$radius-md: 12px;
+$shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.25);
+$shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+/*  MIXINS  */
+@mixin container {
+  width: min(1100px, 92%);
+  margin-inline: auto;
+}
+
+/*  General Styles  */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+  color: $header-primary;
+  background-image: url("../assets/car-finder-bg.jpg");
+  background-color: gray;
+  background-size: cover;
+  background-position: center;
+}
+
+/*  Layout  */
+#bodyWrapper {
+  @include container;
+  padding: 32px 0;
+}
+
+/*  Header  */
+header {
+  margin-bottom: 24px;
+
+  h1 {
+    margin: 0 0 0.5rem 0;
+    font-weight: 700;
+    font-size: 48px;
+    line-height: 1.1;
+    color: $header-primary;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+  }
+
+  p {
+    margin: 0;
+    max-width: 60ch;
+    color: $subtext;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+}
+
+/*  Form Panel  */
+main {
+  background: $panel-bg;
+  border-radius: $radius-md;
+  box-shadow: $shadow-lg;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+
+  /* vertical separators between columns */
+  & > section:not(:last-child) {
+    border-right: 2px solid rgba(0, 0, 0, 0.08);
+    padding-right: 16px;
+  }
+}
+
+/*  Section Blocks  */
+section {
+  color: $selected-text;
+
+  h2 {
+    margin: 0 0 12px 0;
+    font-weight: 700;
+    font-size: 28px;
+    color: $form-blue;
+    letter-spacing: 0.5px;
+  }
+}
+
+/*  Selects  */
+select {
+  width: 100%;
+  min-width: 20ch;
+  padding: 12px 16px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: $radius-sm;
+  color: $selected-text;
+  font-weight: 600;
+  box-shadow: $shadow-sm;
+
+  &:hover {
+    border-color: rgba(0, 0, 0, 0.25);
+  }
+
+  &:disabled {
+    background-color: #eee;
+    color: $disabled;
+    border-color: rgba(0, 0, 0, 0.08);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*                            Basic Responsiveness                            */
+/* -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: 1fr;
+    > section {
+      border-right: none;
+      padding-right: 0;
+      border-bottom: 2px solid rgba(0, 0, 0, 0.06);
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+
+  header h1 {
+    font-size: 36px;
+  }
+}
